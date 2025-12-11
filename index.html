@@ -1,541 +1,152 @@
-/* ----------------------------------------------------------------------- */
-/* 1. Reset and Variables */
-/* ----------------------------------------------------------------------- */
-
-:root {
-    /* Light Mode Variables */
-    --background-primary: #f8f8f8;
-    --background-secondary: #ffffff;
-    --text-color: #333333;
-    --heading-color: #1a1a1a;
-    --primary-color: #3b82f6; /* Blue 500 */
-    --primary-hover: #1d4ed8; /* Blue 700 */
-    --border-color: #e5e5e5;
-    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-
-/* Dark Mode Overrides */
-.dark-mode {
-    --background-primary: #121212;
-    --background-secondary: #1e1e1e;
-    --text-color: #e0e0e0;
-    --heading-color: #ffffff;
-    --primary-color: #60a5fa; /* Blue 400 */
-    --primary-hover: #3b82f6; /* Blue 500 */
-    --border-color: #333333;
-    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: 'Pretendard', sans-serif;
-    line-height: 1.6;
-    color: var(--text-color);
-    background-color: var(--background-primary);
-    transition: background-color 0.3s, color 0.3s;
-}
-
-a {
-    text-decoration: none;
-    color: var(--primary-color);
-    transition: color 0.2s;
-}
-
-a:hover {
-    color: var(--primary-hover);
-}
-
-/* ----------------------------------------------------------------------- */
-/* 2. Layout and Structure */
-/* ----------------------------------------------------------------------- */
-
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1.5rem; /* 반응형 패딩 */
-}
-
-.main-content {
-    padding-top: 5rem; /* 헤더 고정 높이 */
-    padding-bottom: 4rem;
-    min-height: 100vh;
-}
-
-/* ----------------------------------------------------------------------- */
-/* 3. Header and Navigation */
-/* ----------------------------------------------------------------------- */
-
-.header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    background-color: var(--background-secondary);
-    border-bottom: 1px solid var(--border-color);
-    box-shadow: var(--shadow-light);
-    z-index: 1000;
-}
-
-.header-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 4rem;
-}
-
-.logo {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--heading-color);
-    flex-shrink: 0;
-}
-
-/* Desktop Navigation */
-.nav {
-    display: none; /* Mobile hide */
-}
-
-.nav-list {
-    display: flex;
-    list-style: none;
-}
-
-.nav-link {
-    display: block;
-    padding: 0.5rem 1rem;
-    color: var(--text-color);
-    font-weight: 600;
-}
-
-.nav-link.active {
-    color: var(--primary-color);
-    border-bottom: 2px solid var(--primary-color);
-}
-
-/* Header Actions (Buttons) */
-.header-actions {
-    display: flex;
-    gap: 0.5rem;
-}
-
-.action-btn {
-    background: none;
-    border: none;
-    color: var(--text-color);
-    font-size: 1.25rem;
-    cursor: pointer;
-    padding: 0.5rem;
-    transition: color 0.2s, background-color 0.2s;
-    border-radius: 0.5rem;
-}
-
-.action-btn:hover {
-    color: var(--primary-color);
-    background-color: rgba(var(--primary-color-rgb, 59, 130, 246), 0.1);
-}
-
-.menu-toggle {
-    display: block; /* Mobile show */
-}
-
-/* Mobile Navigation */
-.mobile-nav {
-    display: none;
-    position: absolute;
-    top: 4rem;
-    left: 0;
-    width: 100%;
-    background-color: var(--background-secondary);
-    border-top: 1px solid var(--border-color);
-    padding-bottom: 1rem;
-    box-shadow: var(--shadow-light);
-}
-
-.mobile-nav.open {
-    display: block;
-}
-
-.mobile-nav-list {
-    list-style: none;
-    padding: 0 1.5rem;
-}
-
-.mobile-nav-link {
-    display: block;
-    padding: 0.75rem 0;
-    color: var(--text-color);
-    font-weight: 600;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.mobile-nav-link:last-child {
-    border-bottom: none;
-}
-
-.mobile-nav-link.active {
-    color: var(--primary-color);
-}
-
-
-/* ----------------------------------------------------------------------- */
-/* 4. Content Sections & Typography */
-/* ----------------------------------------------------------------------- */
-
-.content-section {
-    display: none;
-    animation: fadeIn 0.5s ease-out;
-}
-
-.content-section.active {
-    display: block;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.section-title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--heading-color);
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--primary-color);
-    display: inline-block;
-}
-
-.section-description {
-    font-size: 1rem;
-    color: var(--text-color);
-    margin-bottom: 2rem;
-    line-height: 1.7;
-}
-
-/* ----------------------------------------------------------------------- */
-/* 5. Featured Post */
-/* ----------------------------------------------------------------------- */
-
-.featured-post {
-    display: flex;
-    flex-direction: column; /* Mobile stack */
-    background-color: var(--background-secondary);
-    border-radius: 1rem;
-    overflow: hidden;
-    margin-bottom: 3rem;
-    box-shadow: var(--shadow-light);
-    border: 1px solid var(--border-color);
-}
-
-.featured-image-wrapper {
-    flex: 1 1 100%; /* Full width on mobile */
-    max-height: 400px;
-    overflow: hidden;
-}
-
-.featured-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s ease-in-out;
-}
-
-.featured-post:hover .featured-image {
-    transform: scale(1.05);
-}
-
-.featured-content {
-    padding: 2rem;
-    flex: 1 1 100%;
-}
-
-.post-tag {
-    display: inline-block;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--background-secondary);
-    background-color: var(--primary-color);
-    padding: 0.3rem 0.75rem;
-    border-radius: 0.5rem;
-    margin-bottom: 1rem;
-}
-
-.post-title {
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: var(--heading-color);
-    margin-bottom: 0.75rem;
-}
-
-.post-excerpt {
-    color: var(--text-color);
-    margin-bottom: 1.5rem;
-}
-
-.post-meta {
-    font-size: 0.9rem;
-    color: #6c757d;
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-.read-more-btn {
-    display: inline-block;
-    padding: 0.5rem 1.5rem;
-    background-color: var(--primary-color);
-    color: white;
-    font-weight: 600;
-    border-radius: 0.5rem;
-    transition: background-color 0.2s, transform 0.2s;
-}
-
-.read-more-btn:hover {
-    background-color: var(--primary-hover);
-    transform: translateY(-2px);
-    color: white;
-}
-
-/* ----------------------------------------------------------------------- */
-/* 6. Post Grid */
-/* ----------------------------------------------------------------------- */
-
-.recent-title {
-    margin-top: 2rem;
-    border-bottom-color: #e0e0e0;
-}
-
-.dark-mode .recent-title {
-    border-bottom-color: #333333;
-}
-
-.post-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
-}
-
-.post-card {
-    background-color: var(--background-secondary);
-    border-radius: 1rem;
-    overflow: hidden;
-    box-shadow: var(--shadow-light);
-    border: 1px solid var(--border-color);
-    transition: transform 0.3s, box-shadow 0.3s;
-    display: flex;
-    flex-direction: column;
-}
-
-.post-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-}
-.dark-mode .post-card:hover {
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-}
-
-.card-image-wrapper {
-    height: 180px; /* 고정 높이 */
-    overflow: hidden;
-}
-
-.card-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.card-content {
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-}
-
-.card-title {
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: var(--heading-color);
-    margin-top: 0.5rem;
-    margin-bottom: 0.75rem;
-}
-
-.card-excerpt {
-    font-size: 0.9rem;
-    color: #6c757d;
-    margin-bottom: auto; /* 내용이 적어도 카드를 균등하게 만듦 */
-}
-
-/* ----------------------------------------------------------------------- */
-/* 7. About Section */
-/* ----------------------------------------------------------------------- */
-
-.about-content {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    align-items: center;
-    text-align: center;
-    padding: 2rem;
-    background-color: var(--background-secondary);
-    border-radius: 1rem;
-    box-shadow: var(--shadow-light);
-}
-
-.profile-image-wrapper {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 5px solid var(--primary-color);
-    flex-shrink: 0;
-}
-
-.profile-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.profile-text h3 {
-    font-size: 1.5rem;
-    color: var(--heading-color);
-    margin-bottom: 1rem;
-}
-
-.profile-text p {
-    margin-bottom: 1rem;
-    line-height: 1.8;
-}
-
-.social-links {
-    margin-top: 1.5rem;
-    display: flex;
-    gap: 1.5rem;
-    justify-content: center;
-}
-
-.social-links a {
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-/* ----------------------------------------------------------------------- */
-/* 8. Footer */
-/* ----------------------------------------------------------------------- */
-
-.footer {
-    background-color: var(--background-secondary);
-    border-top: 1px solid var(--border-color);
-    padding: 1.5rem 0;
-    text-align: center;
-}
-
-.footer-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    font-size: 0.9rem;
-    color: #6c757d;
-}
-
-.footer-nav a {
-    color: #6c757d;
-    margin: 0 0.5rem;
-}
-
-.footer-nav a:hover {
-    color: var(--primary-color);
-}
-
-.footer-social {
-    display: flex;
-    gap: 1rem;
-}
-
-.social-icon {
-    font-size: 1.2rem;
-    color: #6c757d;
-}
-
-.social-icon:hover {
-    color: var(--primary-color);
-}
-
-
-/* ----------------------------------------------------------------------- */
-/* 9. Media Queries (Responsiveness) */
-/* ----------------------------------------------------------------------- */
-
-/* Tablet and Desktop */
-@media (min-width: 768px) {
-    .header-content {
-        height: 5rem;
-    }
-
-    .menu-toggle {
-        display: none; /* Hide mobile menu button on desktop */
-    }
-
-    .nav {
-        display: block; /* Show desktop nav */
-    }
-
-    .featured-post {
-        flex-direction: row; /* Desktop horizontal layout */
-        text-align: left;
-    }
-
-    .featured-image-wrapper {
-        flex: 1 1 50%;
-        max-height: none;
-    }
-    .featured-content {
-        flex: 1 1 50%;
-    }
-
-    .post-title {
-        font-size: 2rem;
-    }
-
-    .about-content {
-        flex-direction: row;
-        text-align: left;
-        align-items: flex-start;
-        padding: 3rem;
-    }
-
-    .profile-image-wrapper {
-        margin-right: 2rem;
-    }
-    .profile-text {
-        text-align: left;
-    }
-    .social-links {
-        justify-content: flex-start;
-    }
-    
-    .footer-content {
-        flex-direction: row;
-        justify-content: space-between;
-    }
-}
-
-/* Medium Desktop */
-@media (min-width: 1024px) {
-    .featured-content {
-        padding: 3rem;
-    }
-}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ella의 개인 웹 블로그</title>
+    <!-- Tailwind CSS CDN 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 기본 폰트를 Inter로 설정 */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb; /* 라이트 그레이 배경 */
+            color: #1f2937; /* 기본 텍스트 색상 */
+        }
+        /* 섹션 컨테이너에 최대 너비 및 중앙 정렬 적용 */
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="content-container flex justify-between items-center py-4">
+            <h1 class="text-2xl font-bold text-indigo-600">Ella's Log</h1>
+            <nav class="space-x-4 hidden md:flex">
+                <a href="#about" class="text-gray-600 hover:text-indigo-600 transition duration-300">소개</a>
+                <a href="#reviews" class="text-gray-600 hover:text-indigo-600 transition duration-300">리뷰</a>
+                <a href="#travel-food" class="text-gray-600 hover:text-indigo-600 transition duration-300">여행 및 맛집</a>
+                <a href="#hobbies" class="text-gray-600 hover:text-indigo-600 transition duration-300">취미</a>
+            </nav>
+            <!-- Mobile Menu Button (Placeholder) -->
+            <button class="md:hidden text-gray-600 hover:text-indigo-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-indigo-50 py-20 mb-12">
+        <div class="content-container text-center">
+            <h2 class="text-5xl font-extrabold text-indigo-800 mb-4">환영합니다!</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">일상의 소중한 기록, 깊은 생각, 그리고 유용한 정보를 공유하는 Ella의 개인 공간입니다.</p>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="content-container mb-16">
+        <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-indigo-500">
+            <h3 class="text-3xl font-bold mb-4 border-b pb-2 text-indigo-700">✍️ Ella 소개 및 연락처</h3>
+            <p class="text-lg mb-4 text-gray-700">안녕하세요, 저는 **Ella**입니다. 제 블로그를 찾아주셔서 감사합니다. 저는 새로운 경험을 기록하고, 제가 좋아하는 것들에 대한 솔직한 의견을 나누는 것을 즐깁니다.</p>
+
+            <div class="mt-6 space-y-2">
+                <p class="flex items-center text-gray-800">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-indigo-500" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+                    </svg>
+                    <span class="font-semibold w-20 inline-block">이름:</span> <span>Ella</span>
+                </p>
+                <p class="flex items-center text-gray-800">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-indigo-500" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                    </svg>
+                    <span class="font-semibold w-20 inline-block">E-mail:</span> <a href="mailto:hmsuk21@gmail.com" class="text-indigo-600 hover:underline">hmsuk21@gmail.com</a>
+                </p>
+            </div>
+            <!-- Optional: Placeholder for a brief career summary -->
+            <div class="mt-6 pt-4 border-t border-gray-200">
+                <h4 class="font-semibold text-xl mb-2 text-gray-700">경력 요약</h4>
+                <p class="text-gray-600 text-sm italic">현재는 작가로서 전문성을 키우고 있으며, 블로그를 통해 저의 다양한 관심사와 지식을 공유하고자 합니다. (실제 내용을 추가해주세요.)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Previews Section -->
+    <section class="content-container mb-16">
+        <h3 class="text-3xl font-bold mb-8 text-center text-gray-800">최신 게시물 둘러보기</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Card 1: Reviews -->
+            <div id="reviews" class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border border-gray-200">
+                <div class="flex items-center mb-3">
+                    <span class="text-2xl mr-2 text-red-500">🎬</span>
+                    <h4 class="text-xl font-semibold">책, 영화 및 제품 리뷰</h4>
+                </div>
+                <p class="text-gray-600 mb-4 text-sm">솔직하고 심도 있는 리뷰를 공유합니다. 당신의 다음 선택에 도움이 되길 바랍니다.</p>
+                <div class="bg-gray-50 p-3 rounded-lg">
+                    <p class="font-medium text-sm text-gray-800">최신 포스트:</p>
+                    <p class="text-indigo-600 text-sm">"2025년 최고의 무선 이어폰 사용 후기"</p>
+                </div>
+                <a href="#" class="mt-4 inline-block text-indigo-500 hover:text-indigo-700 font-medium text-sm">전체 리뷰 보기 &rarr;</a>
+            </div>
+
+            <!-- Card 2: Travel & Food -->
+            <div id="travel-food" class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border border-gray-200">
+                <div class="flex items-center mb-3">
+                    <span class="text-2xl mr-2 text-green-500">✈️</span>
+                    <h4 class="text-xl font-semibold">여행 및 맛집 정보</h4>
+                </div>
+                <p class="text-gray-600 mb-4 text-sm">숨겨진 맛집과 기억에 남는 여행지를 기록합니다. 여행 계획에 참고하세요.</p>
+                <div class="bg-gray-50 p-3 rounded-lg">
+                    <p class="font-medium text-sm text-gray-800">최신 포스트:</p>
+                    <p class="text-indigo-600 text-sm">"제주도 동쪽, 힐링하기 좋은 숨겨진 카페 5곳"</p>
+                </div>
+                <a href="#" class="mt-4 inline-block text-indigo-500 hover:text-indigo-700 font-medium text-sm">전체 여행/맛집 보기 &rarr;</a>
+            </div>
+
+            <!-- Card 3: Hobbies -->
+            <div id="hobbies" class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border border-gray-200">
+                <div class="flex items-center mb-3">
+                    <span class="text-2xl mr-2 text-yellow-500">🎨</span>
+                    <h4 class="text-xl font-semibold">건강 정보 및 요리 레시피</h4>
+                </div>
+                <p class="text-gray-600 mb-4 text-sm"> 건강과 다양한 요리 레시피에 관한 유용한 팁을 공유합니다.</p>
+                <div class="bg-gray-50 p-3 rounded-lg">
+                    <p class="font-medium text-sm text-gray-800">최신 포스트:</p>
+                    <p class="text-indigo-600 text-sm">"초보자를 위한 디지털 드로잉 시작 가이드"</p>
+                </div>
+                <a href="#" class="mt-4 inline-block text-indigo-500 hover:text-indigo-700 font-medium text-sm">전체 취미 보기 &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action / Newsletter -->
+    <section class="content-container mb-16">
+        <div class="bg-indigo-700 p-10 rounded-xl shadow-lg text-center">
+            <h3 class="text-3xl font-bold text-white mb-3">새로운 소식을 놓치지 마세요!</h3>
+            <p class="text-indigo-100 mb-6">최신 리뷰와 여행 정보를 가장 먼저 받아보시려면 구독하세요.</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <input type="email" placeholder="이메일 주소를 입력하세요" class="p-3 rounded-lg w-full sm:w-80 border-none focus:ring-2 focus:ring-indigo-300" aria-label="이메일 구독">
+                <button class="bg-white text-indigo-700 font-bold py-3 px-6 rounded-lg hover:bg-indigo-100 transition duration-300 shadow-md">구독하기</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="content-container text-center text-sm">
+            <p>&copy; 2025 Ella's Log. All rights reserved.</p>
+            <p class="mt-2">Contact: <a href="mailto:hmsuk21@gmail.com" class="text-indigo-400 hover:underline">hmsuk21@gmail.com</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>
